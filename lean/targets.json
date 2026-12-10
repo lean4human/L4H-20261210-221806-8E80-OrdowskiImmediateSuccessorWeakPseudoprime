@@ -24,6 +24,30 @@
           "value": "该猜想准确刻画何时底数加一就是严格大于底数的最小合格合数。以底数加一为模时，底数与负一同余，因此模数的奇偶性决定该同余式是否成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible base is one, where the prime successor two makes both sides false. A composite successor must be greater than one and nonprime.",
+        "correspondence": {
+          "conclusion": "Qualification of the successor as a composite satisfying the congruence is equivalent to odd compositeness of the same successor.",
+          "correspondence": "Every integer above the base is at least its successor. The successor is the least qualifying modulus precisely when it qualifies. Congruence at that positive modulus is equality of natural remainders.",
+          "definitions": "The Name field defines the value as the least composite above the base whose indicated power is congruent to the base. The manuscript specifies the composite condition.",
+          "hypotheses": "The offset starts the sequence at one. The manuscript quantifies over positive integers and the target uses natural numbers at least one.",
+          "reviewer": "site-review-64omjdFi7TpBEiokrSSXL_f5W9MNHmdgu3NfTuNVURA",
+          "scope": "The claim classifies each successor and implies existence of a least qualifying modulus at odd composite successors. Existence of sequence values at all indices is a separate assertion.",
+          "source_statement": "The August 3, 2018 conjecture in OEIS A239293 says that the sequence value is the immediate successor exactly when that successor is an odd composite."
+        },
+        "dependencies": "The source correspondence uses the sequence Name, Offset, and conjecture comment, together with integer order and the definition of congruence. Blueprint Theorem 1.1 records the later Lean proof.",
+        "domains": "Positive integer bases are represented by natural numbers at least one. Every candidate above such a base is also positive and is represented by a natural number.",
+        "evidence": {
+          "audit_sha256": "661d3c5ed8ae698f7aafa250fa410c7992b818918e189d4a3bcfaf6473943442",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f87d3c8b730f7ac0dd65d56bdfbaefcc114be4d91c7c2e1c66abbc67728ed9ea"
+        },
+        "nonvacuity": "At base eight the successor nine is an odd composite. The ninth power of eight has the same remainder as eight modulo nine. The entry lists nine at that index.",
+        "preparer": "site-publication-6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
+        "reviewer": "site-review-64omjdFi7TpBEiokrSSXL_f5W9MNHmdgu3NfTuNVURA",
+        "source_sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa",
+        "target_digest": "78979b3b5a8c69cc4598f4519eaa5d49d07853b392ae8fee6fa13c7853dcc528"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
         "sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78979b3b5a8c69cc4598f4519eaa5d49d07853b392ae8fee6fa13c7853dcc528"
     }
   }
