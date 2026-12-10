@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221806-8E80-OrdowskiImmediateSuccessorWeakPseudoprime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the least composite integer $c>n$ satisfying $n^c\\equiv n\\pmod c$, whenever such a $c$ exists. Prove Ordowski’s conjecture that, for every positive integer $n$,\n$$\na(n)=n+1 \\quad\\Longleftrightarrow\\quad n+1\\text{ is an odd composite number}.\n$$\nBecause $n+1$ is the first integer greater than $n$, the equality on the left holds exactly when $n+1$ itself is composite and $n^{n+1}\\equiv n\\pmod{n+1}$. This gives a pointwise statement about the successor, even when the sequence is treated as partially defined.",
+          "title": "Ordowski’s conjecture on the least weak pseudoprime",
+          "value": "The conjecture characterizes exactly when the least qualifying composite above the base is its immediate successor. At that modulus the base has residue minus one, so the congruence is governed by the parity of the modulus."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，若存在满足 $n^c\\equiv n\\pmod c$ 的合数 $c>n$，记其中最小者为 $a(n)$。证明 Ordowski 的猜想：\n$$\na(n)=n+1 \\quad\\Longleftrightarrow\\quad n+1\\text{ 是奇合数}.\n$$\n由于 $n+1$ 是严格大于 $n$ 的第一个整数，左边的等式等价于 $n+1$ 本身是合数且满足 $n^{n+1}\\equiv n\\pmod{n+1}$。因此，即使把该数列视为部分定义，这个关于后继数的命题也可以逐个底数表述。",
+          "title": "Ordowski 关于最小弱伪素数的猜想",
+          "value": "该猜想准确刻画何时底数加一就是严格大于底数的最小合格合数。以底数加一为模时，底数与负一同余，因此模数的奇偶性决定该同余式是否成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Ordowski"
+        ],
+        "locator": "OEIS A239293, Comments, conjecture by Thomas Ordowski dated August 3, 2018. See also Name for the sequence definition and Offset for the starting index.",
+        "path": "README.md",
+        "prior_credit": "Robert Ferreol authored the sequence entry in 2014. Thomas Ordowski proposed the equivalence in 2018. Trureturing’s Blueprint, Theorem 1.1, records a Lean proof of the equivalence.",
+        "revision": "6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
+        "sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa"
+      },
+      "state": "preparing",
+      "target_digest": "78979b3b5a8c69cc4598f4519eaa5d49d07853b392ae8fee6fa13c7853dcc528"
+    }
+  }
 }
