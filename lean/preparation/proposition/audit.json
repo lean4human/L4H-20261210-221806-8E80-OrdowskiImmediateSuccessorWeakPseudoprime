@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible base is one, whose successor is the prime two. The natural number zero lies below the source index.",
+      "clause": "positive-base",
+      "conclusion": "For every eligible base the conclusion is a biconditional about its successor and has both directions.",
+      "definitions": "The positive integers of the manuscript are represented by natural numbers satisfying the lower bound of one.",
+      "dependencies": "The correspondence of positive integers with naturals at least one uses the ordinary integer order and the OEIS offset.",
+      "hypotheses": "The lower bound comes from the manuscript and the first component of the OEIS offset, which gives index one.",
+      "nonvacuity": "The domain contains one and all larger natural numbers. Base eight supplies an instance where both sides hold.",
+      "quantifiers": "The universal binder ranges over every natural base, and the implication restricts those bases to one and above.",
+      "scope_and_credit": "The quantifier belongs to Ordowski’s conjecture interpreted at the sequence indices given in Ferreol’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor is positive throughout the domain. At base one the candidate two fails the composite test.",
+      "clause": "qualifying-modulus",
+      "conclusion": "The target tests composite qualification and equality of remainders at the successor, matching the source test there.",
+      "definitions": "A candidate must be greater than the base and composite, and the power and base must have equal residues modulo the candidate.",
+      "dependencies": "For a positive modulus, congruence of natural numbers is equivalent to equality of their natural remainders.",
+      "hypotheses": "The universal base bound applies. The same composite candidate serves as the exponent and as the modulus.",
+      "nonvacuity": "Base eight has composite successor nine, and the ninth power of eight leaves the same remainder as eight modulo nine.",
+      "quantifiers": "The source describes candidate moduli for each positive base. The target inspects the candidate equal to that base plus one.",
+      "scope_and_credit": "The candidate definition is in the Name field of Ferreol’s OEIS entry. The weak pseudoprime terminology is in Comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound excludes zero and one from the composite definition. Nonprimality excludes two.",
+      "clause": "compositeness",
+      "conclusion": "The target requires these two composite conditions for qualification and repeats them on the odd composite side.",
+      "definitions": "For a natural number, the conjunction of being greater than one and being nonprime is exactly compositeness.",
+      "dependencies": "Natural primality and strict natural order are the ingredients needed to express the composite condition.",
+      "hypotheses": "The manuscript uses both the lower strict bound and nonprimality when testing whether a number is composite.",
+      "nonvacuity": "The natural numbers four and nine meet the composite condition and occur as successors of positive bases.",
+      "quantifiers": "The composite condition is evaluated on the successor of each positive base in both sides of the biconditional.",
+      "scope_and_credit": "The manuscript spells out the composite condition used by Ferreol’s sequence name and Ordowski’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base one the successor two is prime, so the least-value assertion at two is false even though the entry lists another value.",
+      "clause": "immediate-successor",
+      "conclusion": "Equality of the sequence value with the successor entails qualification there. Qualification there supplies the least witness.",
+      "definitions": "The first integer strictly greater than the base is its successor, so a qualifying successor is automatically least.",
+      "dependencies": "The reduction uses the discreteness of the integer order, the definition of a least candidate, and the remainder test.",
+      "hypotheses": "The base is a positive integer and any candidate modulus is a composite integer strictly greater than it.",
+      "nonvacuity": "The OEIS data gives sequence value nine at base eight, illustrating the least-value assertion at the successor.",
+      "quantifiers": "For each eligible base the least-value assertion at the successor says that the successor qualifies and is least.",
+      "scope_and_credit": "The reduction expresses Ordowski’s conjecture at the successor and supplies existence whenever the successor qualifies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base one the prime successor makes both sides false. At base three the even composite successor four fails both the congruence and oddness tests.",
+      "clause": "odd-composite-equivalence",
+      "conclusion": "Qualification implies odd compositeness, and odd compositeness implies qualification. These are both directions of the OEIS comment.",
+      "definitions": "The left side combines composite qualification and congruence. The right side conjoins oddness and compositeness.",
+      "dependencies": "The correspondence uses the least-candidate reduction. Blueprint Theorem 1.1 and its pinned Lean declaration give the full proof.",
+      "hypotheses": "The outer assumption is that the natural base is at least one. Both sides of the equivalence concern the same successor.",
+      "nonvacuity": "At base eight the odd composite successor nine satisfies both sides, giving a case where both implications have true antecedents.",
+      "quantifiers": "For every positive base, the biconditional compares qualification and odd compositeness of that particular successor.",
+      "scope_and_credit": "Ordowski proposed the equivalence in 2018. Ferreol supplied the sequence entry, and Trureturing recorded the later Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f87d3c8b730f7ac0dd65d56bdfbaefcc114be4d91c7c2e1c66abbc67728ed9ea",
+  "repository": "lean4human/L4H-20261210-221806-8E80-OrdowskiImmediateSuccessorWeakPseudoprime",
+  "reviewer_operation": "site-review-64omjdFi7TpBEiokrSSXL_f5W9MNHmdgu3NfTuNVURA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the sequence definition, positive index range, composite convention, full biconditional and reduction at the least possible candidate. The OEIS Name, Offset and August 3, 2018 Comments anchor these clauses. The adjacent sufficient condition gives one direction, since an even base has an odd successor. The Lean target quantifies over the same bases and compares the same predicates. The conjecture concerns equality at one candidate per base. That equality already supplies a witness when it holds. Blueprint Theorem 1.1 proves the complete characterization.",
+  "source_digest": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$,",
+      "id": "positive-base",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the least composite integer $c>n$ satisfying $n^c\\equiv n\\pmod c$, whenever such a $c$ exists.",
+      "id": "qualifying-modulus",
+      "lean_fragment": "1 < n + 1 ∧ ¬ Nat.Prime (n + 1) ∧ n ^ (n + 1) % (n + 1) = n % (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A natural number $m$ is composite when $m>1$ and $m$ is nonprime.",
+      "id": "compositeness",
+      "lean_fragment": "1 < n + 1 ∧ ¬ Nat.Prime (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Because $n+1$ is the first integer greater than $n$, the equality on the left holds exactly when $n+1$ itself is composite and $n^{n+1}\\equiv n\\pmod{n+1}$. This gives a pointwise statement about the successor, even when the sequence is treated as partially defined.",
+      "id": "immediate-successor",
+      "lean_fragment": "1 < n + 1 ∧ ¬ Nat.Prime (n + 1) ∧ n ^ (n + 1) % (n + 1) = n % (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=n+1 \\quad\\Longleftrightarrow\\quad n+1\\text{ is an odd composite number}.\n$$",
+      "id": "odd-composite-equivalence",
+      "lean_fragment": "((1 < n + 1 ∧ ¬ Nat.Prime (n + 1) ∧ n ^ (n + 1) % (n + 1) = n % (n + 1)) ↔\n      (¬ Nat.Prime (n + 1) ∧ Odd (n + 1) ∧ 1 < n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both directions of the conjecture by testing the successor directly. A qualifying successor is already least, and qualification occurs exactly at odd composite successors.",
+      "credit": "Robert Ferreol authored OEIS entry A239293 in 2014. Thomas Ordowski proposed the equivalence in a comment dated August 3, 2018. Trureturing later recorded a Lean proof in Blueprint Theorem 1.1.",
+      "motivation": "For each positive base, consider the least composite above it that gives the same remainder for the base and for the base raised to that composite power, with the composite as modulus. The question asks exactly when this least composite is the immediate successor.",
+      "statement": "Let $a(n)$ be the least composite integer $c>n$ satisfying $n^c\\equiv n\\pmod c$, whenever such a $c$ exists. Prove Ordowski’s conjecture that, for every positive integer $n$,\n$$\na(n)=n+1 \\quad\\Longleftrightarrow\\quad n+1\\text{ is an odd composite number}.\n$$\nBecause $n+1$ is the first integer greater than $n$, the equality on the left holds exactly when $n+1$ itself is composite and $n^{n+1}\\equiv n\\pmod{n+1}$. This gives a pointwise statement about the successor, even when the sequence is treated as partially defined.",
+      "title": "Ordowski’s conjecture on the least weak pseudoprime"
+    },
+    "zh": {
+      "contribution": "冻结命题直接检查底数的后继数。后继数一旦是合格的合数，就已经是最小的候选。猜想的两个方向合起来，恰好将这些后继数刻画为奇合数。",
+      "credit": "Robert Ferreol 于 2014 年编写了 OEIS 条目 A239293。Thomas Ordowski 于 2018 年 8 月 3 日在该条目的评论中提出这一双向命题。Trureturing 后来在 Blueprint 定理 1.1 中登记了 Lean 证明。",
+      "motivation": "这道题问，对每个正整数底数，何时紧接底数的整数就是最小的合格合数。合格是指把底数提升到该合数次幂后，以该合数为模所得余数仍与底数的余数相等。",
+      "statement": "对每个正整数 $n$，若存在满足 $n^c\\equiv n\\pmod c$ 的合数 $c>n$，记其中最小者为 $a(n)$。证明 Ordowski 的猜想：\n$$\na(n)=n+1 \\quad\\Longleftrightarrow\\quad n+1\\text{ 是奇合数}.\n$$\n由于 $n+1$ 是严格大于 $n$ 的第一个整数，左边的等式等价于 $n+1$ 本身是合数且满足 $n^{n+1}\\equiv n\\pmod{n+1}$。因此，即使把该数列视为部分定义，这个关于后继数的命题也可以逐个底数表述。",
+      "title": "Ordowski 关于最小弱伪素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221806-8E80-OrdowskiImmediateSuccessorWeakPseudoprime",
+  "review_scope": {
+    "boundary_cases": "The first admissible base is one, where the prime successor two makes both sides false. A composite successor must be greater than one and nonprime.",
+    "correspondence": {
+      "conclusion": "Qualification of the successor as a composite satisfying the congruence is equivalent to odd compositeness of the same successor.",
+      "correspondence": "Every integer above the base is at least its successor. The successor is the least qualifying modulus precisely when it qualifies. Congruence at that positive modulus is equality of natural remainders.",
+      "definitions": "The Name field defines the value as the least composite above the base whose indicated power is congruent to the base. The manuscript specifies the composite condition.",
+      "hypotheses": "The offset starts the sequence at one. The manuscript quantifies over positive integers and the target uses natural numbers at least one.",
+      "reviewer": "site-review-64omjdFi7TpBEiokrSSXL_f5W9MNHmdgu3NfTuNVURA",
+      "scope": "The claim classifies each successor and implies existence of a least qualifying modulus at odd composite successors. Existence of sequence values at all indices is a separate assertion.",
+      "source_statement": "The August 3, 2018 conjecture in OEIS A239293 says that the sequence value is the immediate successor exactly when that successor is an odd composite."
+    },
+    "dependencies": "The source correspondence uses the sequence Name, Offset, and conjecture comment, together with integer order and the definition of congruence. Blueprint Theorem 1.1 records the later Lean proof.",
+    "domains": "Positive integer bases are represented by natural numbers at least one. Every candidate above such a base is also positive and is represented by a natural number.",
+    "nonvacuity": "At base eight the successor nine is an odd composite. The ninth power of eight has the same remainder as eight modulo nine. The entry lists nine at that index.",
+    "preparer": "site-publication-6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
+    "reviewer": "site-review-64omjdFi7TpBEiokrSSXL_f5W9MNHmdgu3NfTuNVURA",
+    "source_sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa",
+    "target_digest": "78979b3b5a8c69cc4598f4519eaa5d49d07853b392ae8fee6fa13c7853dcc528"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "OEIS A239293, Comments, conjecture by Thomas Ordowski dated August 3, 2018. See also Name for the sequence definition and Offset for the starting index.",
+    "path": "README.md",
+    "prior_credit": "Robert Ferreol authored the sequence entry in 2014. Thomas Ordowski proposed the equivalence in 2018. Trureturing’s Blueprint, Theorem 1.1, records a Lean proof of the equivalence.",
+    "revision": "6449ce3ca2e70fe0fd6628ac3de564111bc9e19c",
+    "sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa"
+  },
+  "source_digest": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa",
+  "sources": {
+    "README.md": {
+      "sha256": "e9e2688e8d68e5f68125dd14d25d302858b3eb69a69dc02b9dd91ec26874c1aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 1 ≤ n →\n    ((1 < n + 1 ∧ ¬ Nat.Prime (n + 1) ∧ n ^ (n + 1) % (n + 1) = n % (n + 1)) ↔\n      (¬ Nat.Prime (n + 1) ∧ Odd (n + 1) ∧ 1 < n + 1))\n",
+    "state": "preparing",
+    "target_digest": "78979b3b5a8c69cc4598f4519eaa5d49d07853b392ae8fee6fa13c7853dcc528"
+  },
+  "target_id": "proposition"
+}
